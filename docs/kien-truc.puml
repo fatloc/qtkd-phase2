@@ -2,57 +2,70 @@
 !pragma layout smetana
 
 left to right direction
-skinparam backgroundColor #F6F9FC
+skinparam backgroundColor #F8FAFC
 skinparam defaultFontName Segoe UI
 skinparam defaultFontColor #17324D
 skinparam defaultFontSize 14
 skinparam defaultTextAlignment center
 skinparam shadowing false
 skinparam roundcorner 16
-skinparam nodesep 30
-skinparam ranksep 43
+skinparam nodesep 28
+skinparam ranksep 34
 
 skinparam arrow {
-  Color #526D87
-  Thickness 1.5
-  FontColor #526D87
+  Color #46637E
+  Thickness 1.6
+  FontColor #36556F
   FontSize 12
 }
 skinparam rectangle {
   BackgroundColor #FFFFFF
-  BorderColor #9FB7CE
+  BorderColor #9DB6CD
 }
 skinparam packageStyle rectangle
 skinparam package {
-  BackgroundColor #E9F1FA
-  BorderColor #B2C7DC
-  FontColor #254D70
+  BackgroundColor #E9F2FC
+  BorderColor #9DB9D6
+  FontColor #1D4771
   FontStyle bold
 }
 skinparam database {
-  BackgroundColor #E5F5EE
-  BorderColor #8DB9A8
+  BackgroundColor #DDF3EE
+  BorderColor #619D90
 }
-skinparam legend {
-  BackgroundColor #E9F1FA
-  BorderColor #B2C7DC
+
+<style>
+title {
+  BackGroundColor #17324D
+  LineColor #17324D
+  RoundCorner 16
+  Padding 15
+  Margin 16
 }
+legend {
+  BackGroundColor #FFFFFF
+  LineColor #A9BBCD
+  RoundCorner 12
+  Padding 8
+  Margin 10
+}
+</style>
 
 title
-<size:24><b>QTKD tuần 05 · Thành phần solution</b></size>
-<size:14><color:#46637D>Luồng đọc khách hàng và chi tiết hợp đồng</color></size>
+<size:25><color:#FFFFFF><b>Kiến trúc QTKD · Tuần 05</b></color></size>
+<size:14><color:#DFEBF5>Luồng đọc khách hàng và chi tiết hợp đồng</color></size>
 end title
 
-rectangle "<b>Swagger / Postman</b>\n<size:12>Gọi API và xem JSON</size>" as Client
+rectangle "<size:15><b>Swagger / Postman</b></size>\n<size:12>Gọi API và xem JSON</size>" as Client #EFF3F8
 
-package "QTKD.Api · ASP.NET Core trên máy" {
-  rectangle "<b>Controller</b>\n<size:12>CustomersController</size>\n<size:12>ContractsController</size>" as Controller
-  rectangle "<b>Service</b>\n<size:12>QtkdReadService</size>\n<size:12>Ánh xạ DTO</size>" as Service
-  rectangle "<b>Repository</b>\n<size:12>QtkdReadRepository</size>\n<size:12>Truy vấn LINQ</size>" as Repository
-  rectangle "<b>EF Core</b>\n<size:12>QtkdDbContext</size>\n<size:12>Ánh xạ bảng và quan hệ</size>" as DbContext
+package "QTKD.Api · ASP.NET Core chạy trên máy" {
+  rectangle "<size:15><b>Controller</b></size>\n<size:12>CustomersController</size>\n<size:12>ContractsController</size>" as Controller #FFFFFF
+  rectangle "<size:15><b>Service</b></size>\n<size:12>QtkdReadService</size>\n<size:12>Ánh xạ DTO</size>" as Service #FFFFFF
+  rectangle "<size:15><b>Repository</b></size>\n<size:12>QtkdReadRepository</size>\n<size:12>Truy vấn LINQ</size>" as Repository #FFFFFF
+  rectangle "<size:15><b>EF Core</b></size>\n<size:12>QtkdDbContext</size>\n<size:12>Ánh xạ bảng và quan hệ</size>" as DbContext #FFFFFF
 }
 
-database "<b>PostgreSQL</b>\n<size:12>Supabase · schema qtkd</size>\n<size:12>4 bảng nghiệp vụ</size>" as PostgreSQL
+database "<size:15><b>PostgreSQL</b></size>\n<size:12>Supabase · schema qtkd</size>\n<size:11>customers · contracts</size>\n<size:11>price_lists · price_items</size>" as PostgreSQL #DDF3EE
 
 Client --> Controller : HTTP GET
 Controller --> Service
@@ -60,7 +73,7 @@ Service --> Repository
 Repository --> DbContext
 DbContext --> PostgreSQL : SQL
 
-legend left
-<size:12><font:Consolas>GET /api/customers  ·  GET /api/contracts/{id}</font></size>
+legend center
+<size:12><font:Consolas>GET /api/customers    ·    GET /api/contracts/{id}</font></size>
 endlegend
 @enduml
