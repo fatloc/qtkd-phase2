@@ -1,0 +1,66 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam backgroundColor #F6F9FC
+skinparam defaultFontName Segoe UI
+skinparam defaultFontColor #17324D
+skinparam defaultFontSize 14
+skinparam defaultTextAlignment center
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam nodesep 30
+skinparam ranksep 43
+
+skinparam arrow {
+  Color #526D87
+  Thickness 1.5
+  FontColor #526D87
+  FontSize 12
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #9FB7CE
+}
+skinparam packageStyle rectangle
+skinparam package {
+  BackgroundColor #E9F1FA
+  BorderColor #B2C7DC
+  FontColor #254D70
+  FontStyle bold
+}
+skinparam database {
+  BackgroundColor #E5F5EE
+  BorderColor #8DB9A8
+}
+skinparam legend {
+  BackgroundColor #E9F1FA
+  BorderColor #B2C7DC
+}
+
+title
+<size:24><b>QTKD tuần 05 · Thành phần solution</b></size>
+<size:14><color:#46637D>Luồng đọc khách hàng và chi tiết hợp đồng</color></size>
+end title
+
+rectangle "<b>Swagger / Postman</b>\n<size:12>Gọi API và xem JSON</size>" as Client
+
+package "QTKD.Api · ASP.NET Core trên máy" {
+  rectangle "<b>Controller</b>\n<size:12>CustomersController</size>\n<size:12>ContractsController</size>" as Controller
+  rectangle "<b>Service</b>\n<size:12>QtkdReadService</size>\n<size:12>Ánh xạ DTO</size>" as Service
+  rectangle "<b>Repository</b>\n<size:12>QtkdReadRepository</size>\n<size:12>Truy vấn LINQ</size>" as Repository
+  rectangle "<b>EF Core</b>\n<size:12>QtkdDbContext</size>\n<size:12>Ánh xạ bảng và quan hệ</size>" as DbContext
+}
+
+database "<b>PostgreSQL</b>\n<size:12>Supabase · schema qtkd</size>\n<size:12>4 bảng nghiệp vụ</size>" as PostgreSQL
+
+Client --> Controller : HTTP GET
+Controller --> Service
+Service --> Repository
+Repository --> DbContext
+DbContext --> PostgreSQL : SQL
+
+legend left
+<size:12><font:Consolas>GET /api/customers  ·  GET /api/contracts/{id}</font></size>
+endlegend
+@enduml

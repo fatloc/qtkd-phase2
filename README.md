@@ -6,6 +6,8 @@ API đọc khách hàng và hợp đồng từ PostgreSQL. Migration `InitialCre
 
 ![Sơ đồ thành phần QTKD](docs/kien-truc.svg)
 
+[Mã nguồn PlantUML](docs/kien-truc.puml)
+
 Controller nhận HTTP request và trả status code. Service chuyển entity thành DTO. Repository dùng EF Core để truy vấn PostgreSQL. DemoData khai báo dữ liệu mẫu để migration chèn vào database cùng lúc với việc tạo bảng.
 
 Mô hình rút gọn từ repo đồ án nhóm. Khóa ngoại nối khách hàng với hợp đồng, hợp đồng với bảng giá và bảng giá với dòng giá. `ContractNo` tương ứng với `ContractCode` của đồ án. `PriceItem` tương ứng với `PriceListLine`, lưu trực tiếp `ServiceCode` trong phạm vi tuần 5. Bảng giá dùng `EffectiveFrom` và `EffectiveTo` để mô tả khoảng thời gian hiệu lực.
