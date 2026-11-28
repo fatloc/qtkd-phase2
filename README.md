@@ -1,0 +1,77 @@
+# QTKD · Thực hành tuần 05
+
+API đọc khách hàng và hợp đồng từ PostgreSQL. Migration `InitialCreate` tạo schema `qtkd` với 2 khách hàng, hợp đồng nháp `HD-2026-018` và bảng giá có 2 dòng.
+
+## Thành phần
+
+![Sơ đồ thành phần QTKD](docs/kien-truc.svg)
+
+Controller nhận HTTP request và trả status code. Service chuyển entity thành DTO. Repository dùng EF Core để truy vấn PostgreSQL. DemoData khai báo dữ liệu mẫu để migration chèn vào database cùng lúc với việc tạo bảng.
+
+Mô hình rút gọn từ repo đồ án nhóm. Khóa ngoại nối khách hàng với hợp đồng, hợp đồng với bảng giá và bảng giá với dòng giá. `ContractNo` tương ứng với `ContractCode` của đồ án. `PriceItem` tương ứng với `PriceListLine`, lưu trực tiếp `ServiceCode` trong phạm vi tuần 5. Bảng giá dùng `EffectiveFrom` và `EffectiveTo` để mô tả khoảng thời gian hiệu lực.
+
+## Cấu hình PostgreSQL trên Supabase
+
+Cài .NET SDK 10 và EF Core CLI 10. Nếu chưa có CLI, chạy `dotnet tool install --global dotnet-ef --version "10.*"`.
+
+Tạo project Supabase riêng cho bài. Mở **Connect → Session pooler** và lấy Host, Port, Database, User. Trong PowerShell tại thư mục chứa `QTKD.slnx`, thay Host và User bằng thông tin của project rồi chạy khối lệnh. PowerShell sẽ hỏi database password và lưu chuỗi kết nối vào .NET User Secrets bên ngoài repository.
+
+```powershell
+$th5Password = Read-Host 'Database password của Supabase' -AsSecureString
+$th5Connection = [System.Data.Common.DbConnectionStringBuilder]::new()
+$th5Connection['Host'] = 'POOLER_HOST'
+$th5Connection['Port'] = 5432
+$th5Connection['Database'] = 'postgres'
+$th5Connection['Username'] = 'postgres.PROJECT_REF'
+$th5Connection['Password'] = [System.Net.NetworkCredential]::new('', $th5Password).Password
+$th5Connection['SSL Mode'] = 'Require'
+$th5Json = @{'ConnectionStrings:QtkdDatabase' = $th5Connection.ConnectionString} | ConvertTo-Json -Compress
+# Escape ký tự Unicode để giữ nguyên mật khẩu khi chuyển JSON qua PowerShell.
+[regex]::Replace($th5Json, '[^\u0000-\u007f]', { param($match) '\u{0:x4}' -f [int][char]$match.Value[0] }) |
+    dotnet user-secrets set --project 'src/QTKD.Api/QTKD.Api.csproj'
+Remove-Variable th5Password, th5Connection, th5Json
+```
+
+Ứng dụng cũng đọc biến môi trường `ConnectionStrings__QtkdDatabase` nếu môi trường chạy cấp chuỗi kết nối theo cách đó.
+
+## Chạy migration và API
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+dotnet build QTKD.slnx
+dotnet ef database update --project src/QTKD.Api/QTKD.Api.csproj
+dotnet run --project src/QTKD.Api/QTKD.Api.csproj --launch-profile http
+```
+
+Mở Swagger tại `http://localhost:5185/swagger`. Các kết quả dưới đây áp dụng cho database mới vừa chạy migration.
+
+| Request | Kết quả mong đợi |
+| --- | --- |
+| `GET /api/customers` | `200` và hai khách hàng `KH001`, `KH002` |
+| `GET /api/contracts/20000000-0000-0000-0000-000000000001` | `200` và hợp đồng `HD-2026-018` ở trạng thái `Draft` |
+| `GET /api/contracts/00000000-0000-0000-0000-000000000000` | `404` vì không có hợp đồng tương ứng |
+
+## Đối chiếu dữ liệu khi demo
+
+Mở SQL Editor trong Supabase, chạy các truy vấn sau rồi so mã khách hàng, ID khách hàng, mã hợp đồng và trạng thái với JSON của hai API. Truy vấn cuối cho thấy hai dòng giá thuộc cùng một bảng giá của hợp đồng.
+
+```sql
+select "Id", "CustomerCode", "Name", "Status"
+from qtkd.customers
+order by "CustomerCode";
+
+select "Id", "ContractNo", "CustomerId", "StartDate", "EndDate", "Status"
+from qtkd.contracts
+where "ContractNo" = 'HD-2026-018';
+
+select p."PriceListCode", p."ContractId", i."ServiceCode", i."UnitPrice"
+from qtkd.price_lists p
+join qtkd.price_items i on i."PriceListId" = p."Id"
+order by i."ServiceCode";
+```
+
+## Minh chứng chạy trên Supabase
+
+- [Swagger trả danh sách khách hàng](docs/minh-chung/01-swagger-customers.png)
+- [Swagger trả chi tiết hợp đồng nháp](docs/minh-chung/02-swagger-contract.png)
+- [Kết quả truy vấn PostgreSQL dùng để đối chiếu](docs/minh-chung/03-postgresql.png)

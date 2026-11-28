@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="384" viewBox="0 0 1280 384" role="img" aria-labelledby="title description">
+  <title id="title">QTKD tuần 05 · Thành phần solution</title>
+  <desc id="description">Swagger hoặc Postman gọi Controller của ASP.NET Core. Controller gọi Service để lấy DTO. Service đọc qua Repository và QtkdDbContext từ PostgreSQL trên Supabase.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#52677b"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="384" rx="24" fill="#f7f9fc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#182f45">
+    <text x="34" y="55" font-size="30" font-weight="700">QTKD tuần 05 · Thành phần solution</text>
+    <text x="35" y="84" font-size="16" fill="#405970">Luồng đọc khách hàng và chi tiết hợp đồng</text>
+    <rect x="238" y="110" width="766" height="207" rx="15" fill="#e9f0f8" stroke="#b5c9dc"/>
+    <text x="258" y="141" font-size="16" font-weight="700" fill="#294e70">QTKD.Api · ASP.NET Core chạy trên máy</text>
+
+    <g stroke-width="1.5">
+      <rect x="34" y="163" width="171" height="120" rx="12" fill="#ffffff" stroke="#bacbda"/>
+      <rect x="258" y="163" width="155" height="120" rx="12" fill="#ffffff" stroke="#adc3d6"/>
+      <rect x="438" y="163" width="151" height="120" rx="12" fill="#ffffff" stroke="#adc3d6"/>
+      <rect x="614" y="163" width="156" height="120" rx="12" fill="#ffffff" stroke="#adc3d6"/>
+      <rect x="795" y="163" width="189" height="120" rx="12" fill="#ffffff" stroke="#adc3d6"/>
+      <rect x="1042" y="163" width="204" height="120" rx="12" fill="#e5f4ec" stroke="#92b8a6"/>
+    </g>
+
+    <g fill="none" stroke="#52677b" stroke-width="1.8" marker-end="url(#arrow)">
+      <path d="M205 223H253"/>
+      <path d="M413 223H434"/>
+      <path d="M589 223H610"/>
+      <path d="M770 223H791"/>
+      <path d="M984 223H1038"/>
+    </g>
+
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="700">
+        <text x="119.5" y="198">Swagger / Postman</text>
+        <text x="335.5" y="198">Controller</text>
+        <text x="513.5" y="198">Service</text>
+        <text x="692" y="198">Repository</text>
+        <text x="889.5" y="198">EF Core</text>
+        <text x="1144" y="198">PostgreSQL</text>
+      </g>
+      <g font-size="13" fill="#405970">
+        <text x="119.5" y="222">Gọi HTTP GET</text>
+        <text x="119.5" y="242">và xem JSON</text>
+        <text x="335.5" y="222">CustomersController</text>
+        <text x="335.5" y="242">ContractsController</text>
+        <text x="513.5" y="222">QtkdReadService</text>
+        <text x="513.5" y="242">Chuyển entity thành DTO</text>
+        <text x="692" y="222">QtkdReadRepository</text>
+        <text x="692" y="242">Đọc dữ liệu bằng LINQ</text>
+        <text x="889.5" y="222">QtkdDbContext</text>
+        <text x="889.5" y="242">Ánh xạ bảng và khóa ngoại</text>
+        <text x="1144" y="222">Supabase · schema qtkd</text>
+        <text x="1144" y="242">4 bảng nghiệp vụ</text>
+      </g>
+    </g>
+
+    <g font-family="Consolas, monospace" font-size="14" fill="#294e70">
+      <text x="34" y="352">GET /api/customers</text>
+      <text x="264" y="352">GET /api/contracts/{id}</text>
+    </g>
+  </g>
+</svg>
