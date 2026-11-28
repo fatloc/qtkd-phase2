@@ -74,6 +74,6 @@ order by i."ServiceCode";
 
 ## Minh chứng chạy trên Supabase
 
-- [Swagger trả danh sách khách hàng](docs/minh-chung/01-swagger-customers.png)
-- [Swagger trả chi tiết hợp đồng nháp](docs/minh-chung/02-swagger-contract.png)
-- [Kết quả truy vấn PostgreSQL dùng để đối chiếu](docs/minh-chung/03-postgresql.png)
+- Khách hàng `KH001` và `KH002`. [Swagger](docs/minh-chung/01-swagger-customers.png) · [Bảng customers trong Supabase](docs/minh-chung/04-supabase-customers.png)
+- Hợp đồng `HD-2026-018` ở trạng thái `Draft`. [Swagger](docs/minh-chung/02-swagger-contract.png) · [Bảng contracts trong Supabase](docs/minh-chung/05-supabase-contracts.png)
+- [Kết quả truy vấn PostgreSQL có đầy đủ ID và các dòng giá](docs/minh-chung/03-postgresql.png)
