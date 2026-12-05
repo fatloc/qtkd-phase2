@@ -6,4 +6,6 @@ public sealed record ContractResponse(
     Guid CustomerId,
     DateOnly StartDate,
     DateOnly EndDate,
-    string Status);
+    string Status,
+    string? SubmissionContent,
+    DateTimeOffset? SubmittedAt);

@@ -1,8 +1,17 @@
-# QTKD · Thực hành tuần 05
+# QTKD · Thực hành Phase 2
+
+## Tuần 06
+
+Tuần 06 bổ sung tạo và cập nhật khách hàng, lập và trình duyệt hợp đồng, quản lý bảng giá và dòng giá. API giữ kiến trúc Controller → Service → Repository → EF Core. Migration `AddContractSubmission` bổ sung nội dung và thời điểm gửi trên bảng hợp đồng của tuần 05. Dùng lệnh cập nhật database bên dưới để áp cả hai migration từ một database mới.
+
+- [Danh sách API, mẫu HTTP và đối chiếu US03/CTR-01–03](docs/tuan-06/API.md)
+- [Trình tự demo và ảnh đối chiếu PostgreSQL](docs/tuan-06/DEMO.md)
+
+## Nền tảng tuần 05
 
 API đọc khách hàng và hợp đồng từ PostgreSQL. Migration `InitialCreate` tạo schema `qtkd` với 2 khách hàng, hợp đồng nháp `HD-2026-018` và bảng giá có 2 dòng.
 
-## Thành phần
+### Kiến trúc mốc tuần 05
 
 ![Sơ đồ thành phần QTKD](docs/kien-truc.svg)
 
@@ -34,7 +43,7 @@ $th5Json = @{'ConnectionStrings:QtkdDatabase' = $th5Connection.ConnectionString}
 Remove-Variable th5Password, th5Connection, th5Json
 ```
 
-Ứng dụng cũng đọc biến môi trường `ConnectionStrings__QtkdDatabase` nếu môi trường chạy cấp chuỗi kết nối theo cách đó.
+Nếu dùng PostgreSQL cục bộ, đặt biến môi trường `ConnectionStrings__QtkdDatabase` bằng chuỗi kết nối Npgsql của database local trong cùng phiên PowerShell chạy các lệnh bên dưới.
 
 ## Chạy migration và API
 
@@ -72,7 +81,7 @@ join qtkd.price_items i on i."PriceListId" = p."Id"
 order by i."ServiceCode";
 ```
 
-## Minh chứng chạy trên Supabase
+## Minh chứng tuần 05 trên Supabase
 
 - Khách hàng `KH001` và `KH002`. [Swagger](docs/minh-chung/01-swagger-customers.png) · [Bảng customers trong Supabase](docs/minh-chung/04-supabase-customers.png)
 - Hợp đồng `HD-2026-018` ở trạng thái `Draft`. [Swagger](docs/minh-chung/02-swagger-contract.png) · [Bảng contracts trong Supabase](docs/minh-chung/05-supabase-contracts.png)

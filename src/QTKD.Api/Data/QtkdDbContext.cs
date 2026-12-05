@@ -27,6 +27,7 @@ public sealed class QtkdDbContext(DbContextOptions<QtkdDbContext> options) : DbC
         var contract = modelBuilder.Entity<Contract>();
         contract.ToTable("contracts");
         contract.Property(row => row.ContractNo).HasMaxLength(40);
+        contract.Property(row => row.SubmissionContent).HasMaxLength(1000);
         contract.Property(row => row.Status).HasConversion<string>().HasMaxLength(30);
         contract.HasIndex(row => row.ContractNo).IsUnique();
         contract.HasOne<Customer>()
