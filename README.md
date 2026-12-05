@@ -5,7 +5,9 @@
 Tuần 06 bổ sung tạo và cập nhật khách hàng, lập và trình duyệt hợp đồng, quản lý bảng giá và dòng giá. API giữ kiến trúc Controller → Service → Repository → EF Core. Migration `AddContractSubmission` bổ sung nội dung và thời điểm gửi trên bảng hợp đồng của tuần 05. Dùng lệnh cập nhật database bên dưới để áp cả hai migration từ một database mới.
 
 - [Danh sách API, mẫu HTTP và đối chiếu US03/CTR-01–03](docs/tuan-06/API.md)
-- [Trình tự demo và ảnh đối chiếu PostgreSQL](docs/tuan-06/DEMO.md)
+- [Kịch bản demo và bảng chú thích 24 ảnh](docs/tuan-06/DEMO.md)
+- Ảnh minh chứng theo nhóm [Khách hàng → Hợp đồng → Trình duyệt](docs/tuan-06/minh-chung/01-customer-contract-submit), [Bảng giá](docs/tuan-06/minh-chung/02-bang-gia) và [Đối chiếu dữ liệu](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi).
+- Xem nhanh [trình duyệt bị từ chối vì thiếu phạm vi dịch vụ](docs/tuan-06/minh-chung/01-customer-contract-submit/07-submit-thieu-noi-dung.png), [trình duyệt thành công](docs/tuan-06/minh-chung/01-customer-contract-submit/11-submit-thanh-cong.png) và [truy vấn trong Supabase SQL Editor](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi/24-supabase-sql-editor.png).
 
 ## Nền tảng tuần 05
 
