@@ -207,4 +207,4 @@ Tuần 06 mô phỏng tiếp nhận duyệt bằng một lần ghi `PendingAppro
 
 **Giả định CTR-02 của demo.** Khách hàng hợp lệ là khách tồn tại và đang `Active`. Hai ngày hiệu lực phải có và ngày bắt đầu không sau ngày kết thúc. Trường `submissionContent` chứa mô tả phạm vi dịch vụ có chữ, tối đa 1.000 ký tự. Nhóm cần xác nhận danh mục nội dung và tệp bắt buộc theo từng loại hợp đồng trước khi mở rộng.
 
-[Trình tự demo và ảnh chạy thật](DEMO.md)
+[Ảnh minh chứng TH6](minh-chung/)

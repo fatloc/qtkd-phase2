@@ -1,17 +1,14 @@
 # QTKD · Thực hành Phase 2
 
-## Tuần 06
+## Tuần 05 · PostgreSQL và API đọc
 
-Tuần 06 bổ sung tạo và cập nhật khách hàng, lập và trình duyệt hợp đồng, quản lý bảng giá và dòng giá. API giữ kiến trúc Controller → Service → Repository → EF Core. Migration `AddContractSubmission` bổ sung nội dung và thời điểm gửi trên bảng hợp đồng của tuần 05. Dùng lệnh cập nhật database bên dưới để áp cả hai migration từ một database mới.
+Tuần 05 tạo solution `QTKD.slnx` và dự án ASP.NET Core Web API. `QtkdDbContext` ánh xạ các quan hệ `Contract`–`Customer` và `PriceList`–`PriceItem` sang PostgreSQL. Migration `InitialCreate` tạo schema `qtkd` và thêm hai khách hàng, một hợp đồng `Draft`, một bảng giá và hai dòng giá. [Nhánh TH5](https://github.com/fatloc/qtkd-phase2/tree/feat/23127085_th5) · [Migration InitialCreate](src/QTKD.Api/Data/Migrations/20261128053644_InitialCreate.cs)
 
-- [Danh sách API, mẫu HTTP và đối chiếu US03/CTR-01–03](docs/tuan-06/API.md)
-- [Kịch bản demo và bảng chú thích 24 ảnh](docs/tuan-06/DEMO.md)
-- Ảnh minh chứng theo nhóm [Khách hàng → Hợp đồng → Trình duyệt](docs/tuan-06/minh-chung/01-customer-contract-submit), [Bảng giá](docs/tuan-06/minh-chung/02-bang-gia) và [Đối chiếu dữ liệu](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi).
-- Xem nhanh [trình duyệt bị từ chối vì thiếu phạm vi dịch vụ](docs/tuan-06/minh-chung/01-customer-contract-submit/07-submit-thieu-noi-dung.png), [trình duyệt thành công](docs/tuan-06/minh-chung/01-customer-contract-submit/11-submit-thanh-cong.png) và [truy vấn trong Supabase SQL Editor](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi/24-supabase-sql-editor.png).
+### API đọc và minh chứng TH5
 
-## Nền tảng tuần 05
-
-API đọc khách hàng và hợp đồng từ PostgreSQL. Migration `InitialCreate` tạo schema `qtkd` với 2 khách hàng, hợp đồng nháp `HD-2026-018` và bảng giá có 2 dòng.
+- `GET /api/customers` trả hai khách hàng mẫu `KH001` và `KH002` khi vừa chạy migration. [Swagger](docs/minh-chung/01-swagger-customers.png) · [Bảng customers trong Supabase](docs/minh-chung/04-supabase-customers.png)
+- `GET /api/contracts/{id}` đọc hợp đồng `HD-2026-018` ở trạng thái `Draft` với ID mẫu `20000000-0000-0000-0000-000000000001`. [Swagger](docs/minh-chung/02-swagger-contract.png) · [Bảng contracts trong Supabase](docs/minh-chung/05-supabase-contracts.png)
+- [Truy vấn PostgreSQL đối chiếu khách hàng, hợp đồng và hai dòng giá](docs/minh-chung/03-postgresql.png)
 
 ### Kiến trúc mốc tuần 05
 
@@ -22,6 +19,18 @@ API đọc khách hàng và hợp đồng từ PostgreSQL. Migration `InitialCre
 Controller nhận HTTP request và trả status code. Service chuyển entity thành DTO. Repository dùng EF Core để truy vấn PostgreSQL. DemoData khai báo dữ liệu mẫu để migration chèn vào database cùng lúc với việc tạo bảng.
 
 Mô hình rút gọn từ repo đồ án nhóm. Khóa ngoại nối khách hàng với hợp đồng, hợp đồng với bảng giá và bảng giá với dòng giá. `ContractNo` tương ứng với `ContractCode` của đồ án. `PriceItem` tương ứng với `PriceListLine`, lưu trực tiếp `ServiceCode` trong phạm vi tuần 5. Bảng giá dùng `EffectiveFrom` và `EffectiveTo` để mô tả khoảng thời gian hiệu lực.
+
+## Tuần 06 · Trình duyệt hợp đồng và bảng giá
+
+Tuần 06 bổ sung tạo và cập nhật khách hàng, lập và cập nhật hợp đồng, gửi trình duyệt theo US03, cùng các API tạo và tra cứu bảng giá, dòng giá. Migration `AddContractSubmission` thêm `SubmissionContent` và `SubmittedAt` vào bảng hợp đồng của TH5. [Nhánh TH6](https://github.com/fatloc/qtkd-phase2/tree/feat/23127085_th6) · [Migration AddContractSubmission](src/QTKD.Api/Data/Migrations/20261205080410_AddContractSubmission.cs)
+
+`POST /api/contracts/{id}/submit` yêu cầu token của vai trò Kinh doanh. Khi hợp đồng `Draft` đủ điều kiện, API trả `200` và lưu trạng thái `PendingApproval` cùng thời điểm gửi. Thiếu phạm vi dịch vụ trả `422`. Gửi lại hợp đồng đã trình trả `409`. [14 endpoint, cấu hình token, mẫu request/response và đối chiếu US03, CTR-01–03 với mã xử lý](docs/tuan-06/API.md)
+
+### 24 ảnh minh chứng TH6
+
+- [Khách hàng → Hợp đồng → Trình duyệt](docs/tuan-06/minh-chung/01-customer-contract-submit) · [Trình duyệt thất bại vì thiếu phạm vi dịch vụ](docs/tuan-06/minh-chung/01-customer-contract-submit/07-submit-thieu-noi-dung.png) · [Trình duyệt thành công](docs/tuan-06/minh-chung/01-customer-contract-submit/11-submit-thanh-cong.png)
+- [Bảng giá và dòng giá](docs/tuan-06/minh-chung/02-bang-gia)
+- [Đối chiếu PostgreSQL và xử lý gửi đồng thời](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi) · [Ảnh truy vấn trực tiếp trong Supabase SQL Editor](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi/24-supabase-sql-editor.png)
 
 ## Cấu hình PostgreSQL trên Supabase
 
@@ -56,7 +65,11 @@ dotnet ef database update --project src/QTKD.Api/QTKD.Api.csproj
 dotnet run --project src/QTKD.Api/QTKD.Api.csproj --launch-profile http
 ```
 
-Mở Swagger tại `http://localhost:5185/swagger`. Các kết quả dưới đây áp dụng cho database mới vừa chạy migration.
+Mở Swagger tại `http://localhost:5185/swagger`. Lệnh `database update` áp các migration còn thiếu. Để thử thao tác trình duyệt của TH6, [cấu hình token theo hướng dẫn API](docs/tuan-06/API.md#cấu-hình-quyền-trình-duyệt).
+
+### Kiểm tra API đọc của TH5
+
+Các kết quả dưới đây áp dụng cho database mới vừa chạy migration.
 
 | Request | Kết quả mong đợi |
 | --- | --- |
@@ -64,7 +77,7 @@ Mở Swagger tại `http://localhost:5185/swagger`. Các kết quả dưới đ�
 | `GET /api/contracts/20000000-0000-0000-0000-000000000001` | `200` và hợp đồng `HD-2026-018` ở trạng thái `Draft` |
 | `GET /api/contracts/00000000-0000-0000-0000-000000000000` | `404` vì không có hợp đồng tương ứng |
 
-## Đối chiếu dữ liệu khi demo
+### Truy vấn đối chiếu dữ liệu TH5
 
 Mở SQL Editor trong Supabase, chạy các truy vấn sau rồi so mã khách hàng, ID khách hàng, mã hợp đồng và trạng thái với JSON của hai API. Truy vấn cuối cho thấy hai dòng giá thuộc cùng một bảng giá của hợp đồng.
 
@@ -82,9 +95,3 @@ from qtkd.price_lists p
 join qtkd.price_items i on i."PriceListId" = p."Id"
 order by i."ServiceCode";
 ```
-
-## Minh chứng tuần 05 trên Supabase
-
-- Khách hàng `KH001` và `KH002`. [Swagger](docs/minh-chung/01-swagger-customers.png) · [Bảng customers trong Supabase](docs/minh-chung/04-supabase-customers.png)
-- Hợp đồng `HD-2026-018` ở trạng thái `Draft`. [Swagger](docs/minh-chung/02-swagger-contract.png) · [Bảng contracts trong Supabase](docs/minh-chung/05-supabase-contracts.png)
-- [Kết quả truy vấn PostgreSQL có đầy đủ ID và các dòng giá](docs/minh-chung/03-postgresql.png)
