@@ -32,6 +32,22 @@ Tuần 06 bổ sung tạo và cập nhật khách hàng, lập và cập nhật 
 - [Bảng giá và dòng giá](docs/tuan-06/minh-chung/02-bang-gia)
 - [Đối chiếu PostgreSQL và xử lý gửi đồng thời](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi) · [Ảnh truy vấn trực tiếp trong Supabase SQL Editor](docs/tuan-06/minh-chung/03-doi-chieu-va-dong-thoi/24-supabase-sql-editor.png)
 
+## Tuần 07 · Kiểm thử tự động
+
+Project xUnit [QTKD.Tests](tests/QTKD.Tests/QTKD.Tests.csproj) nằm trong cùng solution. [Unit test](tests/QTKD.Tests/Unit/ContractRulesTests.cs) kiểm tra CTR-01–03. [Integration test](tests/QTKD.Tests/Integration/Week07ApiTests.cs) chạy TC01–TC08 qua HTTP và đối chiếu dữ liệu đã lưu trong PostgreSQL.
+
+Kết quả lần chạy kiểm chứng và lỗi đã sửa được ghi trong [bảng kiểm thử TH7](docs/tuan-07/KIEM-THU.md).
+
+Để chạy toàn bộ, dùng PostgreSQL dành cho kiểm thử và chuỗi kết nối đến database quản trị, ví dụ `postgres`, với tài khoản có quyền `CREATEDB`. Test tự tạo database `qtkd_test_*`, áp cả hai migration và xóa database đó khi chạy xong.
+
+```powershell
+$env:QTKD_TEST_POSTGRES = Read-Host 'Chuỗi kết nối Npgsql của PostgreSQL kiểm thử' -MaskInput
+dotnet test QTKD.slnx --results-directory TestResults --logger "trx;LogFileName=TH7.trx"
+Remove-Item Env:QTKD_TEST_POSTGRES
+```
+
+Khi chưa đặt `QTKD_TEST_POSTGRES`, xUnit báo các integration test là `Skipped`. Có thể chạy riêng unit test với `dotnet test QTKD.slnx --filter "Category=Unit"`.
+
 ## Cấu hình PostgreSQL trên Supabase
 
 Cài .NET SDK 10 và EF Core CLI 10. Nếu chưa có CLI, chạy `dotnet tool install --global dotnet-ef --version "10.*"`.
